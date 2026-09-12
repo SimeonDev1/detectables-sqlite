@@ -1,7 +1,6 @@
 # Discord Detectables Database
 
-A continuously updated SQLite database containing Discord's official detectable applications and executable names.
-
+A continuously updated SQLite database containing Discord's official detectable applications and executable names.  
 The database is automatically generated from Discord's public detectable applications endpoint and published as a GitHub Release.
 
 ## Features
@@ -81,7 +80,6 @@ WHERE application_name LIKE 'Minecraft';
 
 ## License
 
-The SQLite database is generated from publicly accessible Discord API data.
-
-Discord owns the original application metadata. This repository simply republishes the data in a normalized SQLite format for convenience.
-# detectables-sqlite
+The SQLite database is generated from publicly accessible Discord API data.  
+Discord owns the original application metadata.  
+This repository simply republishes the data in a normalized SQLite format for convenience.
