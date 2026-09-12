@@ -1,0 +1,68 @@
+name: Build and Release Database
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "17 0 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build, Verify, and Publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build Database via Bun
+        run: bun run build.ts
+
+      - name: Delete previous latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+
+      - name: Create latest release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: detectables.db
+          body: |
+            Automated SQLite database generated from Discord detectables file
+
+            Schema:
+
+            detectables
+            - application_id (PRIMARY KEY)
+            - application_name
+            - icon_hash
+
+            detectable_executables
+            - application_id (FOREIGN KEY)
+            - executable_name
+
+            Indexed columns:
+            - detectables.application_name
+            - detectable_executables.application_id
+            - detectable_executables.executable_name
+
+            Source:
+            https://discord.com/api/applications/detectable
+          files: detectables.db
+          draft: false
+          prerelease: false
