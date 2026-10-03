@@ -8,7 +8,7 @@ The database is automatically generated from Discord's public detectable applica
 - Normalized schema
 - Foreign key relationships
 - Indexed for fast lookups
-- Updates every Friday at 00:17 UTC
+- Updates every Friday
 - Published as a GitHub Release
 
 ## Database Schema
