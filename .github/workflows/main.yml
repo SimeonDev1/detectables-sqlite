@@ -28,13 +28,7 @@ jobs:
       - name: Build Database via Bun
         run: bun run build.ts
 
-      - name: Delete previous latest release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release delete latest --yes --cleanup-tag || true
-
-      - name: Create latest release
+      - name: Create or update latest release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
@@ -63,3 +57,4 @@ jobs:
           files: detectables.db
           draft: false
           prerelease: false
+          overwrite: true
