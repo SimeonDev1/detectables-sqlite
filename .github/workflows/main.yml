@@ -27,11 +27,32 @@ jobs:
       - name: Build Database via Bun
         run: bun run build.ts
 
+      - name: Verify Database
+        run: |
+          test -s detectables.db
+          bun -e '
+            import { Database } from "bun:sqlite";
+            const db = new Database("detectables.db", { readonly: true });
+            db.query("SELECT name FROM sqlite_master WHERE type = '\''table'\''").all();
+            db.close();
+          '
+
+      - name: Update latest tag
+        run: |
+          git push origin HEAD:refs/tags/latest --force
+          
+      - name: Delete previous release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes || true
+
       - name: Create or update latest release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: detectables.db
+          make_latest: true
           body: |
             Automated SQLite database generated from Discord detectables file
 
@@ -55,6 +76,3 @@ jobs:
             https://discord.com/api/applications/detectable
           files: detectables.db
           fail_on_unmatched_files: true
-          draft: false
-          prerelease: false
-          overwrite_files: true
