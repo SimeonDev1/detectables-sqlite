@@ -11,12 +11,11 @@ permissions:
 jobs:
   build-and-release:
     name: Build, Verify, and Publish
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-slim
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@v6
+        
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -29,7 +28,7 @@ jobs:
         run: bun run build.ts
 
       - name: Create or update latest release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: detectables.db
@@ -55,6 +54,7 @@ jobs:
             Source:
             https://discord.com/api/applications/detectable
           files: detectables.db
+          fail_on_unmatched_files: true
           draft: false
           prerelease: false
-          overwrite: true
+          overwrite_files: true
