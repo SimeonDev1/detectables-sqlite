@@ -52,6 +52,9 @@ jobs:
         with:
           tag_name: latest
           name: detectables.db
+          files: detectables.db
+          overwrite: true
+          fail_on_unmatched_files: true
           make_latest: true
           body: |
             Automated SQLite database generated from Discord detectables file
@@ -74,5 +77,3 @@ jobs:
 
             Source:
             https://discord.com/api/applications/detectable
-          files: detectables.db
-          fail_on_unmatched_files: true
